@@ -14,7 +14,7 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .plugin(tauri_plugin_http::init())
         .setup(|app| {
-            if let Some(dir) = app.path().app_data_dir().ok() {
+            if let Ok(dir) = app.path().app_data_dir() {
                 let _ = std::fs::create_dir_all(dir.join("models"));
             }
             Ok(())
