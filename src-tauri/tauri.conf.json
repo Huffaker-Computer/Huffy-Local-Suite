@@ -1,0 +1,47 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "huffy-local-suite",
+  "version": "0.1.0",
+  "identifier": "computer.huffaker.huffy-local-suite",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Huffy Local Suite",
+        "width": 1280,
+        "height": 800,
+        "minWidth": 900,
+        "minHeight": 600,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ipc: http://ipc.localhost http://localhost:* http://127.0.0.1:* https://huggingface.co"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "publisher": "Huffaker Computer",
+    "copyright": "Copyright © Huffaker Computer. Licensed under Apache-2.0.",
+    "category": "Productivity",
+    "shortDescription": "Local-first AI chat by Huffaker Computer",
+    "longDescription": "Huffy Local Suite is a local-first desktop AI chat application by Huffaker Computer. Chat with local models via Ollama, llama.cpp, MLX, Hugging Face, LM Studio, vLLM, and Transformers.js — fully offline, no telemetry.",
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "android": {
+      "debugApplicationIdSuffix": ".debug"
+    }
+  }
+}
